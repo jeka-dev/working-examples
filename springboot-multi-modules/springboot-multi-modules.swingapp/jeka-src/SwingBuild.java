@@ -16,7 +16,7 @@ class SwingBuild extends KBean {
 	@JkPostInit(required = true)
     private void postInit(ProjectKBean projectKBean) {
 		JkProject project = projectKBean.project;
-		project.packaging.setDetectMainClass(true);
+		project.pack.setDetectMainClass(true);
 		project.flatFacade
 				.setMainArtifactJarType(JkProjectPackaging.JarType.FAT)
 				.dependencies.compile

@@ -22,7 +22,7 @@ public class JibHelper {
 
     public static JibContainerBuilder javaImage(String fromImage, JkProject javaProject, String mainClass) {
         JkLog.startTask("Resolve dependencies for creating java image classpath");
-        List<Path> jarFiles = javaProject.packaging.resolveRuntimeDependencies().getFiles().getEntries();
+        List<Path> jarFiles = javaProject.pack.resolveRuntimeDependencies().getFiles().toList();
         JkLog.endTask();
         return javaImage(fromImage, javaProject.compilation.layout.resolveClassDir(), jarFiles, mainClass);
     }

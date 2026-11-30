@@ -5,7 +5,7 @@ Run a Spring-Boot application from sources.
 ## Setup IDE
 
 ```shell
-jeka intellij: iml
+jeka intellij: sync
 ```
 
 Execute app :

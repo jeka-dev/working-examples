@@ -80,7 +80,8 @@ class Kube extends KBean {
 
     @JkDoc("Builds the application + container image + apply to the Kubernetes cluster.")
     public void buildAndApply() throws Exception {
-        project.clean().pack();
+        project.clean();
+        project.pack.run();
         buildImage();
         apply();
     }

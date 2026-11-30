@@ -9,7 +9,7 @@ This project does not respect any layout convention. Its [build class](jeka-src/
 ## Setup IDE
 
 ```shell
-jeka intellij: iml
+jeka intellij: sync
 ```
 
 ## How to build

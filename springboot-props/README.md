@@ -10,7 +10,7 @@ Dependencies are declared in [jeka.project.deps](jeka.project.deps) file.
 ## Setup IDE
 
 ```shell
-jeka intellij: iml
+jeka intellij: sync
 ```
 
 ## How to build

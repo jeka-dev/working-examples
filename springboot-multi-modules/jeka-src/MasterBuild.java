@@ -25,9 +25,9 @@ class MasterBuild extends KBean {
 	public void cleanPack() {
 		cleanAll();
 		JkLog.info("============== Packing Springboot ==================");
-		springbootappProjectKBean.project.pack();
+		springbootappProjectKBean.project.pack.run();
 		JkLog.info("================= Packing Swing ====================");
-		swingProjectKBean.project.pack();
+		swingProjectKBean.project.pack.run();
 		copyJars();
 	}
 

@@ -12,7 +12,7 @@ The `SPRING` preset of the `kotlin` KBean adds the Kotlin *allopen* compiler plu
 ## Setup IDE
 
 ```shell
-jeka intellij: iml --force
+jeka intellij: sync --force
 ```
 
 Generates iml

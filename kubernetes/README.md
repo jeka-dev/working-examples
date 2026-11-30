@@ -13,7 +13,7 @@ The following libraries are used for this purpose:
 ## Setup IDE
 
 ```shell
-jeka intellij: iml
+jeka intellij: sync
 ```
 
 ## How does it work ?

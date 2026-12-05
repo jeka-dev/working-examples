@@ -1,6 +1,6 @@
 # Single project hosting a Kotlin Springboot and reactJs application
 
-This project contains a Kotlin Springboot application and a ReactJs application (hosted in 'client' dir).
+This project contains a Kotlin Springboot application and a ReactJs application (hosted in the [client-js](client-js) dir).
 
 Jeka builds both server and client application. 
 
@@ -12,10 +12,8 @@ The `SPRING` preset of the `kotlin` KBean adds the Kotlin *allopen* compiler plu
 ## Setup IDE
 
 ```shell
-jeka intellij: sync --force
+jeka intellij: sync
 ```
-
-Generates iml
 
 ## How to build
 

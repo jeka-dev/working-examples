@@ -5,7 +5,6 @@ import dev.jeka.core.api.system.JkLog;
 import dev.jeka.core.api.system.JkProcess;
 import dev.jeka.core.tool.*;
 import dev.jeka.core.tool.builtins.project.ProjectKBean;
-import dev.jeka.plugins.springboot.JkSpringbootProject;
 import io.fabric8.kubernetes.client.KubernetesClient;
 import io.fabric8.kubernetes.client.KubernetesClientBuilder;
 import kube.support.Fabric8Helper;
@@ -19,7 +18,7 @@ import lombok.RequiredArgsConstructor;
 
 @JkDep("org.projectlombok:lombok:1.18.48")
 
-@JkDep("com.google.cloud.tools:jib-core:0.28.2")
+@JkDep("com.google.cloud.tools:jib-core:0.28.3")
 @JkDep("io.fabric8:kubernetes-client:8.0.0")
 @JkDep("io.fabric8:kubernetes-client-api:8.0.0")
 @JkDep("org.yaml:snakeyaml:2.7")
@@ -40,7 +39,8 @@ class Kube extends KBean {
         final Resources resources;
     }
 
-    private final JkProject project = load(ProjectKBean.class).project;
+    @JkInject
+    private ProjectKBean projectKBean;
 
     @JkDoc("Kubernetes environment to deploy application")
     public Target target = Target.LOCAL;
@@ -51,7 +51,7 @@ class Kube extends KBean {
 
     @JkDoc("Build and push the application container image. This assumes that application ahs already been built.")
     public void buildImage() throws Exception {
-        appImage().build(project);
+        appImage().build(projectKBean.project);
     }
 
     @JkDoc("Applies the defined resources to the Kubernetes cluster")
@@ -80,6 +80,7 @@ class Kube extends KBean {
 
     @JkDoc("Builds the application + container image + apply to the Kubernetes cluster.")
     public void buildAndApply() throws Exception {
+        JkProject project = projectKBean.project;
         project.clean();
         project.pack.run();
         buildImage();
@@ -88,7 +89,9 @@ class Kube extends KBean {
 
     @JkDoc("Execute a port-forward in order the application is reachable from outside k8s.")
     public void portForward() {
-        JkProcess.of("kubectl", "port-forward", "service/knote", "8080:" + resources().appPort());
+        JkProcess.of("kubectl", "port-forward", "service/knote", "8080:" + resources().appPort())
+                .setInheritIO(true)
+                .exec();
     }
 
 

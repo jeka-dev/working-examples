@@ -89,7 +89,7 @@ Execute the following command:
 jeka buildAndApply
 ```
 
-`buildAndApply` cleans the output and packs the application (tests included), then builds and pushes the image (`buildImage`), and applies the resources to the cluster (`apply`).
+`buildAndApply` cleans the output and packs the application (without running the tests), then builds and pushes the image (`buildImage`), and applies the resources to the cluster (`apply`).
 
 You can check that the image has been successfully deployed to your registry by visiting [http://localhost:5000/v2/knote-java/tags/list](http://localhost:5000/v2/knote-java/tags/list).
 

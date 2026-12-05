@@ -11,7 +11,7 @@ __Note__ : This is not the only way to organize multi-module projects :
 
 ## Commands
 
-
+Needs [JeKa installed](https://jeka-dev.github.io/jeka/installation/) and network access: JeKa downloads the JDK, the dependencies and Node.js.
 
 Build all :
 ```shell
@@ -24,9 +24,15 @@ cd springboot-multi-modules.springbootapp
 jeka project: runJar
 ```
 
-You can request a formula computation via [rest API](http://localhost:8080/formula?input=17).
+You can request a formula computation via [rest API](http://localhost:8080/formula?input=17): it returns a number.
 
 You can also display in browser the [Hello World Javascript application](http://localhost:8080).
+
+From this directory, run the Swing application, which opens a window :
+```shell
+cd springboot-multi-modules.swingapp
+jeka project: runJar
+```
 
 
 ## What is inside ?
@@ -49,3 +55,9 @@ The formula computation is provided by _core_ modules that in turns depends on  
 * [jeka-src/MasterBuild.java](jeka-src/MasterBuild.java) : Contains only the JeKa commands that drive the overall build (`cleanPack`).
 
 * __build-common__ : Contains common build code used by all other modules. Note that this could have also been included in the _utils_ module, which is the most downstream module, instead of inside a specific one.
+
+## Links
+
+* [Multi-module projects](https://jeka-dev.github.io/jeka/reference/multi-modules/)
+* [Spring Boot plugin](https://github.com/jeka-dev/jeka/tree/master/plugins/plugins.springboot)
+* [Node.js plugin](https://github.com/jeka-dev/jeka/tree/master/plugins/plugins.nodejs)

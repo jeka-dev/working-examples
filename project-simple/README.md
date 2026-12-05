@@ -1,6 +1,8 @@
 # Simple Java project with zero config
 
-This project demonstrates how to build a project without any configuration/code.<br/>
+This project demonstrates how to build a project without any configuration/code: JeKa finds the sources in
+`src/main/java`, the tests in `src/test/java`, and the dependencies in [jeka.project.deps](jeka.project.deps).
+The application prints *Hello World!* in ASCII art.
 
 ## How to build
 
@@ -10,17 +12,17 @@ To build the project, execute :
 jeka project: pack -c
 ```
 
-If you want to produce test coverage analysis with [Jacoco](http://eclemma.org/jacoco/), execute :
+If you want to produce test coverage analysis with [Jacoco](https://www.jacoco.org/jacoco/), execute :
 ```shell
 jeka -cp=dev.jeka:jacoco-plugin jacoco: project: test  
 ```
-If you want to produce test coverage and sonarQube analysis [SonarQube](http://www.sonarqube.org/), execute :
+The report is written in `jeka-output/jacoco`.
+
+If you want to produce test coverage and sonarQube analysis [SonarQube](https://www.sonarsource.com/products/sonarqube/) (needs a SonarQube server), execute :
 ```shell
 jeka -cp=dev.jeka:jacoco-plugin,dev.jeka:sonarqube-plugin project: test jacoco: sonarqube: run
 ```
 
 ### From IDE
 
-Expand the Jeka Tool Window to **java-full-conventional | Classpath KBeans | project | pack...**
-
-
+Expand the Jeka Tool Window to **project-simple | Classpath KBeans | project | pack...**

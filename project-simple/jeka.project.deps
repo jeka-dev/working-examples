@@ -1,2 +1,9 @@
+[version]
+org.junit:junit-bom:6.1.3@pom
+
 [compile]
 com.github.lalyos:jfiglet:0.0.9
+
+[test]
+org.junit.jupiter:junit-jupiter
+org.junit.platform:junit-platform-launcher

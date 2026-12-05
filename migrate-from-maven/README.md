@@ -1,11 +1,7 @@
 # Simple Java project to demo migrating from Maven
 
-For now, `pom` plugin can only output Jeka dependency code to the console.
-
-It is required that a *pom.xml* file exists at the root of the project.
-
-The plugin reads the pom to get dependencies declared in, 
-and generates jeka corresponding code on the console.
+The `maven` KBean reads the dependencies of the *pom.xml* at the root of the project, and prints them on the console,
+as Java code and in the `jeka.project.deps` format. It doesn't write any file: copy what you need.
 
 It needs Maven (`mvn`) installed, as JeKa runs `mvn help:effective-pom`.
 

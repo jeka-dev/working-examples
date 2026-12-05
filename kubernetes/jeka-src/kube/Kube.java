@@ -18,7 +18,7 @@ import lombok.RequiredArgsConstructor;
 
 @JkDep("org.projectlombok:lombok:1.18.48")
 
-@JkDep("com.google.cloud.tools:jib-core:0.28.2")
+@JkDep("com.google.cloud.tools:jib-core:0.28.3")
 @JkDep("io.fabric8:kubernetes-client:8.0.0")
 @JkDep("io.fabric8:kubernetes-client-api:8.0.0")
 @JkDep("org.yaml:snakeyaml:2.7")

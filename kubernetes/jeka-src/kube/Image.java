@@ -20,7 +20,7 @@ public class Image {
 
     void build(JkProject project) throws Exception {
         Containerizer containerizer = JibHelper.registryContainerizer(imageName());
-        JibHelper.javaImage("openjdk:17", project).containerize(containerizer);;
+        JibHelper.javaImage("eclipse-temurin:25-jre", project).containerize(containerizer);;
         JkLog.info("Image pushed at " + imageName());
     }
 

@@ -58,6 +58,6 @@ The formula computation is provided by _core_ modules that in turns depends on  
 
 ## Links
 
-* [Multi-module projects](https://jeka-dev.github.io/jeka/reference/multi-modules/)
+* [Multi-module builds](https://jeka-dev.github.io/jeka/how-to/multi-module/)
 * [Spring Boot plugin](https://github.com/jeka-dev/jeka/tree/master/plugins/plugins.springboot)
 * [Node.js plugin](https://github.com/jeka-dev/jeka/tree/master/plugins/plugins.nodejs)

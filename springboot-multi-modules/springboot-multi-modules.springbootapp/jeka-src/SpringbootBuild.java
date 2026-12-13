@@ -15,7 +15,7 @@ import java.nio.file.StandardCopyOption;
 @JkDep("dev.jeka:nodejs-plugin")
 class SpringbootBuild extends KBean {
 
-    final JkNodeJs nodeJs = JkNodeJs.ofVersion("26.14.0")
+    final JkNodeJs nodeJs = JkNodeJs.ofVersion("26.15.0")
             .setWorkingDir(getBaseDir().resolve("web"));
 
     @JkInject("../springboot-multi-modules.core")

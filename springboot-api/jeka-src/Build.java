@@ -31,7 +31,7 @@ class Build extends KBean {
         JkProject project = projectKBean.project;
         project.test.compilation.addJavaCompilerOptions("-Xlint:-options");
         project.flatFacade.dependencies.compile
-                .add("org.springframework.boot:spring-boot-dependencies::pom:4.2.0")
+                .add("org.springframework.boot:spring-boot-dependencies::pom:4.2.1")
                 .add("org.springframework.boot:spring-boot-starter-webmvc")
                 .add("org.springframework.boot:spring-boot-starter-logging");
         project.flatFacade.addCompileOnlyDeps(

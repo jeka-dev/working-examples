@@ -31,6 +31,17 @@ To full build the project, execute
 jeka build
 ```
 
-### From IDE
-Execute `Tasks` class found at [jeka-src/Tasks.java](jeka-src/Tasks.java) or <br/>
+## How it works
 
+[Tasks](jeka-src/Tasks.java) is a KBean: each public method is a command (`compile`, `jar`, `junit`, `build`), and the
+field `forkTest` is an option. It uses the JeKa API to compile, run the tests and create the jar. The jars it
+depends on are stored in [libs](libs); the JUnit Vintage engine is fetched from Maven Central.
+
+List the commands and options:
+```shell
+jeka tasks: --doc
+```
+
+## Links
+
+- [KBeans](https://jeka-dev.github.io/jeka/reference/kbeans/)

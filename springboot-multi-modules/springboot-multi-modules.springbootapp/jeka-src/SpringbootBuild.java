@@ -15,7 +15,7 @@ import java.nio.file.StandardCopyOption;
 @JkDep("dev.jeka:nodejs-plugin")
 class SpringbootBuild extends KBean {
 
-    final JkNodeJs nodeJs = JkNodeJs.ofVersion("26.15.0")
+    final JkNodeJs nodeJs = JkNodeJs.ofVersion("26.15.1")
             .setWorkingDir(getBaseDir().resolve("web"));
 
     @JkInject("../springboot-multi-modules.core")
@@ -31,7 +31,7 @@ class SpringbootBuild extends KBean {
                 .add("org.springframework.boot:spring-boot-starter-webmvc-test");
         project.compilation.postCompileActions.append("build-web-client", () -> npmBuild(project));
         JkSpringbootProject.of(project)
-                .includeParentBom("4.2.0")
+                .includeParentBom("4.2.1")
                 .configure();
     }
 

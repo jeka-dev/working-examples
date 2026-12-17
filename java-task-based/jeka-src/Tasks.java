@@ -53,7 +53,7 @@ class Tasks extends KBean implements JkIdeSupportSupplier {
 
 	@JkDoc("Jars the compiled classes into a JAR file.")
 	public void jar() {
-		JkManifest.of().addMainClass("org.jerkar.samples.RunClass").writeToStandardLocation(classDir);
+		JkManifest.of().writeToStandardLocation(classDir);
 		JkPathTree.of(classDir).zipTo(jarFile);
 	}
 

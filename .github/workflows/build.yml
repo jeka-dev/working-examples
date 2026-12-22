@@ -13,53 +13,91 @@ permissions:
   contents: read
 
 jobs:
+
+  # A single job, with a cache: Maven Central limits the number of requests (HTTP 429).
+  # Each example is built even if a previous one failed.
   build:
-    name: ${{ matrix.dir }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      max-parallel: 4   # spares Maven Central, which limits the number of requests
-      matrix:
-        include:
-          - dir: java-task-based
-            run: "jeka compile jar && jeka compile junit forkTest=true && jeka build"
-          - dir: project-simple
-            run: "jeka project: pack -c && jeka -cp=dev.jeka:jacoco-plugin jacoco: project: test"
-          - dir: project-local-libs
-            run: "jeka project: pack -c && jeka -cp=dev.jeka:jacoco-plugin jacoco: project: test"
-          - dir: migrate-from-maven
-            run: "jeka maven: migrateDeps"
-          - dir: springboot-api
-            run: "jeka pack -c && jeka test"
-          - dir: springboot-props
-            run: "jeka test pack jacoco:"
-          - dir: springboot-base
-            run: |
-              jeka test
-              jeka docker: build
-              docker run --rm -d -p 8080:8080 springboot-base:latest
-              curl -sS --fail --retry 20 --retry-delay 2 --retry-all-errors http://localhost:8080
-          - dir: springboot-kotlin-reactjs
-            run: "jeka pack"
-          - dir: springboot-multi-modules
-            run: "jeka cleanPack"
-          - dir: springboot-reactjs-using-template
-            run: "jeka test pack"
-          - dir: kubernetes
-            run: "jeka render target=PROD && jeka project: test pack"
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0   # some examples get their version from Git
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.jeka/cache
+          key: jeka-${{ hashFiles('**/jeka.properties', '**/jeka.project.deps', '**/jeka-src/**/*.java') }}
+          restore-keys: jeka-
       - name: Install JeKa
+        id: install
         run: |
           for i in 1 2 3 4 5; do
             curl -sL https://jeka.dev/install.sh | bash -s - install && break
             [ $i = 5 ] && exit 1
-            sleep 30   # Maven Central may refuse the download for a while (HTTP 429)
+            sleep 60
           done
           echo "$HOME/.jeka/bin" >> "$GITHUB_PATH"
-      - name: Build
-        working-directory: ${{ matrix.dir }}
-        run: ${{ matrix.run }}
+      - name: java-task-based
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: java-task-based
+        run: |
+          jeka compile jar
+          jeka compile junit forkTest=true
+          jeka build
+      - name: project-simple
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: project-simple
+        run: |
+          jeka project: pack -c
+          jeka -cp=dev.jeka:jacoco-plugin jacoco: project: test
+      - name: project-local-libs
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: project-local-libs
+        run: |
+          jeka project: pack -c
+          jeka -cp=dev.jeka:jacoco-plugin jacoco: project: test
+      - name: migrate-from-maven
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: migrate-from-maven
+        run: |
+          jeka maven: migrateDeps
+      - name: springboot-api
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: springboot-api
+        run: |
+          jeka pack -c
+          jeka test
+      - name: springboot-props
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: springboot-props
+        run: |
+          jeka test pack jacoco:
+      - name: springboot-base
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: springboot-base
+        run: |
+          jeka test
+          jeka docker: build
+          docker run --rm -d -p 8080:8080 springboot-base:latest
+          curl -sS --fail --retry 20 --retry-delay 2 --retry-all-errors http://localhost:8080
+      - name: springboot-kotlin-reactjs
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: springboot-kotlin-reactjs
+        run: |
+          jeka pack
+      - name: springboot-multi-modules
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: springboot-multi-modules
+        run: |
+          jeka cleanPack
+      - name: springboot-reactjs-using-template
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: springboot-reactjs-using-template
+        run: |
+          jeka test pack
+      - name: kubernetes
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: kubernetes
+        run: |
+          jeka render target=PROD
+          jeka project: test pack

@@ -23,15 +23,15 @@ jobs:
       matrix:
         include:
           - dir: java-task-based
-            run: jeka compile jar && jeka compile junit forkTest=true && jeka build
+            run: "jeka compile jar && jeka compile junit forkTest=true && jeka build"
           - dir: project-simple
-            run: jeka project: pack -c && jeka -cp=dev.jeka:jacoco-plugin jacoco: project: test
+            run: "jeka project: pack -c && jeka -cp=dev.jeka:jacoco-plugin jacoco: project: test"
           - dir: project-local-libs
-            run: jeka project: pack -c && jeka -cp=dev.jeka:jacoco-plugin jacoco: project: test
+            run: "jeka project: pack -c && jeka -cp=dev.jeka:jacoco-plugin jacoco: project: test"
           - dir: migrate-from-maven
             run: "jeka maven: migrateDeps"
           - dir: springboot-api
-            run: jeka pack -c && jeka test
+            run: "jeka pack -c && jeka test"
           - dir: springboot-props
             run: "jeka test pack jacoco:"
           - dir: springboot-base
@@ -41,13 +41,13 @@ jobs:
               docker run --rm -d -p 8080:8080 springboot-base:latest
               curl -sS --fail --retry 20 --retry-delay 2 --retry-all-errors http://localhost:8080
           - dir: springboot-kotlin-reactjs
-            run: jeka pack
+            run: "jeka pack"
           - dir: springboot-multi-modules
-            run: jeka cleanPack
+            run: "jeka cleanPack"
           - dir: springboot-reactjs-using-template
-            run: jeka test pack
+            run: "jeka test pack"
           - dir: kubernetes
-            run: jeka render target=PROD && jeka project: test pack
+            run: "jeka render target=PROD && jeka project: test pack"
     steps:
       - uses: actions/checkout@v7
         with:

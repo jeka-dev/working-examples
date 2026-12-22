@@ -1,7 +1,6 @@
 package kube.support;
 
 import dev.jeka.core.api.system.JkLog;
-import dev.jeka.core.api.utils.JkUtilsString;
 import io.fabric8.kubernetes.api.model.*;
 import io.fabric8.kubernetes.api.model.apps.Deployment;
 import io.fabric8.kubernetes.api.model.apps.DeploymentSpec;
@@ -29,10 +28,10 @@ public class Fabric8Helper {
         boolean hasRegistry = fullName.contains("/");
         final String newFullName;
         if (hasRegistry) {
-            String withoutRegistry = JkUtilsString.substringAfterFirst(fullName, "/");
-            newFullName = JkUtilsString.isBlank(registry) ? withoutRegistry : registry + "/" + withoutRegistry;
+            String withoutRegistry = fullName.substring(fullName.indexOf('/') + 1);
+            newFullName = isBlank(registry) ? withoutRegistry : registry + "/" + withoutRegistry;
         } else {
-            newFullName = JkUtilsString.isBlank(registry) ? fullName : registry + "/" + fullName;
+            newFullName = isBlank(registry) ? fullName : registry + "/" + fullName;
         }
         container.setImage(newFullName);
     }
@@ -46,14 +45,14 @@ public class Fabric8Helper {
         boolean hasRegistry = fullName.contains("/");
         final String withouTag;
         if (hasRegistry) {
-            String withoutRegistry = JkUtilsString.substringAfterFirst(fullName, "/");
-            withouTag = withoutRegistry.contains(":") ? JkUtilsString.substringBeforeLast(fullName, ":")
+            String withoutRegistry = fullName.substring(fullName.indexOf('/') + 1);
+            withouTag = withoutRegistry.contains(":") ? fullName.substring(0, fullName.lastIndexOf(':'))
                     : fullName;
         } else {
-            withouTag = fullName.contains(":") ? JkUtilsString.substringBeforeLast(fullName, ":")
+            withouTag = fullName.contains(":") ? fullName.substring(0, fullName.lastIndexOf(':'))
                     : fullName;
         }
-        String newFullName = JkUtilsString.isBlank(tag) ? withouTag : withouTag + ":" + tag;
+        String newFullName = isBlank(tag) ? withouTag : withouTag + ":" + tag;
         container.setImage(newFullName);
     }
 
@@ -205,6 +204,10 @@ public class Fabric8Helper {
                 .build();
         container.setReadinessProbe(probe);
         return probe;
+    }
+
+    private static boolean isBlank(String value) {
+        return value == null || value.isBlank();
     }
 
     public static Container firstContainer(Deployment deployment) {

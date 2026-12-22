@@ -43,7 +43,7 @@ class SpringbootBuild extends KBean {
 
         // Copy the result of npm build into /static dir of the server
         Path staticDir = project.compilation.layout.resolveClassDir().resolve("static");
-        JkPathTree.of(webDist).createIfNotExist().copyTo(staticDir, StandardCopyOption.REPLACE_EXISTING);
+        JkPathTree.of(webDist).createIfNotExists().copyTo(staticDir, StandardCopyOption.REPLACE_EXISTING);
         JkLog.endTask();
     }
 

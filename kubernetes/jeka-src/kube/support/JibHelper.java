@@ -3,7 +3,6 @@ package kube.support;
 import com.google.cloud.tools.jib.api.*;
 import dev.jeka.core.api.project.JkProject;
 import dev.jeka.core.api.system.JkLog;
-import dev.jeka.core.api.utils.JkUtilsString;
 import dev.jeka.plugins.springboot.JkSpringbootJars;
 
 import java.io.IOException;
@@ -65,7 +64,7 @@ public class JibHelper {
      */
     public static Containerizer handleEvents(Containerizer containerizer) {
         containerizer.addEventHandler(LogEvent.class, event -> System.out.println
-                (JkUtilsString.padEnd(event.getLevel().name() ,  12, ' ') + ": " + event.getMessage()));
+                (String.format("%-12s", event.getLevel().name()) + ": " + event.getMessage()));
         return containerizer;
     }
 

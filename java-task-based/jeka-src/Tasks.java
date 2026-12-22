@@ -73,7 +73,7 @@ class Tasks extends KBean implements JkIdeSupportSupplier {
 		JkTestProcessor testProcessor = JkTestProcessor.of(
 				testClasspath().and(classDir).and(testClassDir), List.of(testClassDir));
 		testProcessor
-			.setForkingProcess(forkTest)
+			.setFork(forkTest)
 			.engineBehavior
 				.setLegacyReportDir(reportDir);
 		testProcessor.run().assertSuccess();

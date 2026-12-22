@@ -1,0 +1,65 @@
+# Builds each example with the commands of its README.
+# Not run here: SonarQube, Kubernetes deployment and native images.
+
+name: Build
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.dir }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4   # spares Maven Central, which limits the number of requests
+      matrix:
+        include:
+          - dir: java-task-based
+            run: jeka compile jar && jeka compile junit forkTest=true && jeka build
+          - dir: project-simple
+            run: jeka project: pack -c && jeka -cp=dev.jeka:jacoco-plugin jacoco: project: test
+          - dir: project-local-libs
+            run: jeka project: pack -c && jeka -cp=dev.jeka:jacoco-plugin jacoco: project: test
+          - dir: migrate-from-maven
+            run: "jeka maven: migrateDeps"
+          - dir: springboot-api
+            run: jeka pack -c && jeka test
+          - dir: springboot-props
+            run: "jeka test pack jacoco:"
+          - dir: springboot-base
+            run: |
+              jeka test
+              jeka docker: build
+              docker run --rm -d -p 8080:8080 springboot-base:latest
+              curl -sS --fail --retry 20 --retry-delay 2 --retry-all-errors http://localhost:8080
+          - dir: springboot-kotlin-reactjs
+            run: jeka pack
+          - dir: springboot-multi-modules
+            run: jeka cleanPack
+          - dir: springboot-reactjs-using-template
+            run: jeka test pack
+          - dir: kubernetes
+            run: jeka render target=PROD && jeka project: test pack
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # some examples get their version from Git
+      - name: Install JeKa
+        run: |
+          for i in 1 2 3 4 5; do
+            curl -sL https://jeka.dev/install.sh | bash -s - install && break
+            [ $i = 5 ] && exit 1
+            sleep 30   # Maven Central may refuse the download for a while (HTTP 429)
+          done
+          echo "$HOME/.jeka/bin" >> "$GITHUB_PATH"
+      - name: Build
+        working-directory: ${{ matrix.dir }}
+        run: ${{ matrix.run }}

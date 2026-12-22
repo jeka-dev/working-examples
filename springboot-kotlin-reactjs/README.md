@@ -6,7 +6,7 @@ Jeka builds both server and client application.
 
 No installation of node-js is required : Jeka install required node versions transparently.
 
-The whole build is configured in [jeka.properties](jeka.properties): the `kotlin`, `nodeJs` and `springboot` plugins.
+The whole build is configured in [jeka.properties](jeka.properties): the `kotlin`, `nodejs` and `springboot` plugins.
 The `SPRING` preset of the `kotlin` KBean adds the Kotlin *allopen* compiler plugin, needed by Spring.
 
 ## Setup IDE
